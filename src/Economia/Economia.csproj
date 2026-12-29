@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- O Sims 3 roda um Mono antigo com o perfil .NET 2.0 (os assemblies do jogo sao net20).
+       Compilamos contra as reference assemblies net20 e usamos C# 7.3 no maximo. -->
+  <PropertyGroup>
+    <TargetFramework>net20</TargetFramework>
+    <AssemblyName>Economia</AssemblyName>
+    <RootNamespace>Economia</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <DebugType>none</DebugType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net20" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- DLLs do jogo extraidas por tools/extract_refs.py (nao sao copiadas para a saida). -->
+  <ItemGroup>
+    <Reference Include="Sims3GameplaySystems"><HintPath>..\..\refs\Sims3GameplaySystems.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Sims3GameplayObjects"><HintPath>..\..\refs\Sims3GameplayObjects.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SimIFace"><HintPath>..\..\refs\SimIFace.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ScriptCore"><HintPath>..\..\refs\ScriptCore.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Sims3Metadata"><HintPath>..\..\refs\Sims3Metadata.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UI"><HintPath>..\..\refs\UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MonoPatcher"><HintPath>..\..\refs\MonoPatcher.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>
